@@ -50,7 +50,7 @@ def test_create_sine_source_under_sound(mock_waapi):
     wwise_python_lib.create_source_plugin(
         parent_path="\\Actor-Mixer Hierarchy\\Default Work Unit\\Test_Sine",
         name="Sine_440Hz_1s",
-        class_id=46090754,  # placeholder Sine classId; verified via Wwise UI
+        class_id=46090754,  # representative source-plugin classId (opaque here; payload is mocked, not sent to live Wwise)
     )
 
     args = _find_set_call(mock_waapi)
@@ -76,14 +76,14 @@ def test_create_tone_generator_with_initial_properties(mock_waapi):
     wwise_python_lib.create_source_plugin(
         parent_path="\\Actor-Mixer Hierarchy\\Default Work Unit\\Test_Tone",
         name="ToneGen",
-        class_id=10485762,
+        class_id=6684674,  # Wwise Tone Generator (pluginID 102 << 16 | type 2 = 0x660002)
         properties={"Frequency": 1000.0, "Duration": 0.5},
     )
 
     args = _find_set_call(mock_waapi)
     child = args["objects"][0]["children"][0]
     assert child["type"] == "SourcePlugin"
-    assert child["classId"] == 10485762
+    assert child["classId"] == 6684674
     assert child["@Frequency"] == 1000.0
     assert child["@Duration"] == 0.5
 
