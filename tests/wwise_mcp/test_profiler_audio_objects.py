@@ -309,6 +309,7 @@ def test_commands_doc_mentions_effectPluginName_for_reflect_pathing():
 
     doc = wwise_mcp.COMMANDS["profiler_get_audio_objects"].doc
     assert "effectPluginName" in doc
-    # Upstream frames effectPluginName around per-object effect processing
+    # Upstream advertises effectPluginName specifically for inspecting
+    # per-object effect processing (verbatim wording in the COMMANDS doc),
     # rather than naming Reflect/Pathing explicitly.
-    assert "effect" in doc.lower()
+    assert "per-object effect processing" in doc
