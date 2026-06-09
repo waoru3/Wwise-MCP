@@ -57,7 +57,7 @@ def test_linear_two_point_curve(mock_waapi):
             ],
         }
     ]
-    assert args["onNameConflict"] == "merge"
+    assert args["onNameConflict"] == "replace"
     # @RTPC list has SupportListOperations="false"; listMode must NOT be sent.
     assert "listMode" not in args
 

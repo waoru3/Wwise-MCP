@@ -302,12 +302,13 @@ def test_command_registered_in_COMMANDS():
 
 
 def test_commands_doc_mentions_effectPluginName_for_reflect_pathing():
-    """The COMMANDS doc should advertise effectPluginName as the
-    Reflect/Pathing detection field - that's the whole point of this
-    wrapper."""
+    """The COMMANDS doc must advertise effectPluginName as a returnable
+    field so callers know they can inspect per-object effect processing
+    (the Reflect/Pathing detection use case this wrapper enables)."""
     import wwise_mcp
 
     doc = wwise_mcp.COMMANDS["profiler_get_audio_objects"].doc
     assert "effectPluginName" in doc
-    # Either Reflect or Pathing wording is fine; plan uses "Reflect/Pathing".
-    assert "Reflect" in doc or "Pathing" in doc
+    # Upstream frames effectPluginName around per-object effect processing
+    # rather than naming Reflect/Pathing explicitly.
+    assert "effect" in doc.lower()

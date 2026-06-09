@@ -98,8 +98,19 @@ def test_enable_data_accepts_all_known_data_types(mock_waapi):
     """Smoke: every member of _PROFILER_DATA_TYPES must pass validation.
 
     Guards against typos drifting between the enum and validation logic.
+
+    Some members (e.g. 'customerSupportData') are version-gated and trigger an
+    ak.wwise.core.getInfo precheck; we report a connected Wwise new enough to
+    satisfy every minimum so the full enum passes through to enableProfilerData.
     """
     import wwise_python_lib
+
+    def _dispatch(uri, *args, **kwargs):
+        if uri == "ak.wwise.core.getInfo":
+            return {"version": {"year": 9999, "major": 9}}
+        return {}
+
+    mock_waapi.side_effect = _dispatch
 
     types_list = sorted(wwise_python_lib._PROFILER_DATA_TYPES)
     wwise_python_lib.profiler_enable_data(types_list)

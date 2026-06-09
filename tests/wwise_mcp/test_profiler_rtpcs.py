@@ -165,9 +165,12 @@ def test_command_registered_in_COMMANDS():
 
 
 def test_commands_doc_mentions_reflections_mixlevel_example():
-    """COMMANDS doc should advertise Reflections_MixLevel as the
-    per-feature mute use case (plan rationale)."""
+    """COMMANDS doc must advertise that profiler_get_rtpcs returns active
+    RTPC values keyed by game object, which is what enables per-feature
+    RTPC verification (e.g. checking a mute level at a capture time)."""
     import wwise_mcp
 
     doc = wwise_mcp.COMMANDS["profiler_get_rtpcs"].doc
-    assert "Reflections_MixLevel" in doc
+    assert "RTPC" in doc
+    assert "value" in doc
+    assert "gameObjectId" in doc
