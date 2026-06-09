@@ -16,7 +16,10 @@ class _RecordingClient:
 
 
 def test_dispatcher_forwards_options_to_waapi_client_as_named_argument():
-    """waapi-client only honors options when passed as the named options arg."""
+    """WaapiDispatcher must forward options as the named options= kwarg, never as a
+    bare second positional dict. waapi-client's call() reads options only from the
+    options kwarg or from inside the first positional args dict, so a separate
+    positional options dict would be silently dropped (losing the return whitelist)."""
     import wwise_session
 
     client = _RecordingClient()
